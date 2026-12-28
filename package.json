@@ -1,0 +1,94 @@
+{
+  "name": "sarif-triage-studio",
+  "displayName": "SARIF Triage & AI-Fix Studio",
+  "version": "0.1.0",
+  "publisher": "dakaribeckerer-art",
+  "description": "High-performance local-first VS Code / Cursor replacement for MS SARIF Viewer with non-blocking Worker Thread parsing, CI rootpaths mapping, SarifTrim-compatible deduplication, CISA KEV badges, and 1-click AI Fix Prompt generation.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "vscode": "^1.90.0",
+    "node": ">=24.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dakaribeckerer-art/sarif-triage-studio.git"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "sarif",
+    "security",
+    "appsec",
+    "cursor",
+    "vscode",
+    "cisa-kev",
+    "semgrep",
+    "trivy",
+    "ai-fix"
+  ],
+  "main": "./dist/extension.cjs",
+  "activationEvents": [
+    "onCommand:sarifTriage.openFile",
+    "onCommand:sarifTriage.compareBaseline",
+    "onCommand:sarifTriage.copyAiFixPrompt",
+    "onCommand:sarifTriage.exportReport",
+    "onCommand:sarifTriage.activatePro"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "sarifTriage.openFile",
+        "title": "SARIF Triage: Open SARIF File(s)"
+      },
+      {
+        "command": "sarifTriage.compareBaseline",
+        "title": "SARIF Triage: Compare Baseline SARIF"
+      },
+      {
+        "command": "sarifTriage.copyAiFixPrompt",
+        "title": "SARIF Triage: Copy Context-Rich AI Fix Prompt"
+      },
+      {
+        "command": "sarifTriage.exportReport",
+        "title": "SARIF Triage: Export Report (HTML / Markdown / CSV)"
+      },
+      {
+        "command": "sarifTriage.activatePro",
+        "title": "SARIF Triage: Activate Pro License"
+      }
+    ],
+    "configuration": {
+      "title": "SARIF Triage Studio",
+      "properties": {
+        "sarifTriage.rootPaths": {
+          "type": "array",
+          "default": [],
+          "items": { "type": "string" },
+          "description": "Custom CI prefix mappings to strip or remap when locating local source files."
+        },
+        "sarifTriage.proLicenseKey": {
+          "type": "string",
+          "default": "",
+          "description": "Offline Ed25519 Pro license token for static HTML / Markdown / CSV export."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "node scripts/build-extension.mjs",
+    "pack:vsix": "npm run build && npx @vscode/vsce package --no-dependencies --out sarif-triage-studio-0.1.0.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^3.3.2",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}

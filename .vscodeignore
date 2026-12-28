@@ -1,0 +1,11 @@
+.git/**
+.github/**
+src/**
+tests/**
+demo/**
+node_modules/**
+tsconfig.json
+vitest.config.mjs
+scripts/**
+*.vsix
+*.sha256
