@@ -5,6 +5,7 @@
   "publisher": "dakaribeckerer-art",
   "description": "High-performance local-first VS Code / Cursor replacement for MS SARIF Viewer with non-blocking Worker Thread parsing, CI rootpaths mapping, SarifTrim-compatible deduplication, CISA KEV badges, and 1-click AI Fix Prompt generation.",
   "license": "MIT",
+  "author": "Parr Shannon (dakaribeckerer-art) <229112253+dakaribeckerer-art@users.noreply.github.com>",
   "type": "module",
   "engines": {
     "vscode": "^1.95.0",
@@ -66,7 +67,9 @@
         "sarifTriage.rootPaths": {
           "type": "array",
           "default": [],
-          "items": { "type": "string" },
+          "items": {
+            "type": "string"
+          },
           "description": "Custom CI prefix mappings to strip or remap when locating local source files."
         },
         "sarifTriage.proLicenseKey": {
